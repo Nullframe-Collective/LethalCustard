@@ -1,0 +1,326 @@
+{
+  "ShipFloor": {
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "metallic": 0.6,
+    "smoothness": 0.4,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": "ShipTread.png"
+  },
+  "ShipDark": {
+    "color": [
+      0.06,
+      0.06,
+      0.065
+    ],
+    "metallic": 0.6,
+    "smoothness": 0.5,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "ShipHazard": {
+    "color": [
+      0.85,
+      0.6,
+      0.03
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.4,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "ShipBlack": {
+    "color": [
+      0.015,
+      0.015,
+      0.015
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.19999999999999996,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "ShipSteel": {
+    "color": [
+      0.24,
+      0.24,
+      0.25
+    ],
+    "metallic": 0.85,
+    "smoothness": 0.65,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CabinDeck": {
+    "color": [
+      1,
+      1,
+      1
+    ],
+    "metallic": 0.06,
+    "smoothness": 0.16000000000000003,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": "CabinDeck.png",
+    "normalTexture": "CabinDeckNormal.png"
+  },
+  "ShipPaint": {
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "metallic": 0.45,
+    "smoothness": 0.44999999999999996,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": "ShipHull.png"
+  },
+  "CabinGraphite": {
+    "color": [
+      0.021219010376003555,
+      0.03189603307301153,
+      0.033104766570885055
+    ],
+    "metallic": 0,
+    "smoothness": 0.18999999999999995,
+    "emission": null,
+    "emissionStrength": 0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CabinEnamel": {
+    "color": [
+      1,
+      1,
+      1
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.17000000000000004,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": "CabinEnamel.png"
+  },
+  "CabinBulkhead": {
+    "color": [
+      0.05126945837404324,
+      0.07421356838014963,
+      0.07036009569659588
+    ],
+    "metallic": 0,
+    "smoothness": 0.15000000000000002,
+    "emission": null,
+    "emissionStrength": 0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CabinFrame": {
+    "color": [
+      0.07227185068231748,
+      0.10461648409110419,
+      0.10224173308810132
+    ],
+    "metallic": 0,
+    "smoothness": 0.30000000000000004,
+    "emission": null,
+    "emissionStrength": 0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "ShipGlass": {
+    "color": [
+      0.01,
+      0.02,
+      0.03
+    ],
+    "metallic": 0.25,
+    "smoothness": 0.9,
+    "emission": [
+      0.05,
+      0.2,
+      0.25
+    ],
+    "emissionStrength": 0.3,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CabinConsole": {
+    "color": [
+      0.1301364766903643,
+      0.17464740365558504,
+      0.14702726649759498
+    ],
+    "metallic": 0,
+    "smoothness": 0.21999999999999997,
+    "emission": null,
+    "emissionStrength": 0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CabinSignal": {
+    "color": [
+      0.6724431569576875,
+      0.3467040563550296,
+      0.07421356838014963
+    ],
+    "metallic": 0,
+    "smoothness": 0.31999999999999995,
+    "emission": [
+      0.6724431569576875,
+      0.3467040563550296,
+      0.07421356838014963
+    ],
+    "emissionStrength": 0.8,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CabinStatus": {
+    "color": [
+      0.1589608350608804,
+      0.4793201831008268,
+      0.33716361504833037
+    ],
+    "metallic": 0,
+    "smoothness": 0.37,
+    "emission": [
+      0.1589608350608804,
+      0.4793201831008268,
+      0.33716361504833037
+    ],
+    "emissionStrength": 0.82,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CabinHardware": {
+    "color": [
+      0.184474994500441,
+      0.22696587351009836,
+      0.19806931955994886
+    ],
+    "metallic": 0.18,
+    "smoothness": 0.38,
+    "emission": null,
+    "emissionStrength": 0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CabinOchre": {
+    "color": [
+      0.39157247774972326,
+      0.1589608350608804,
+      0.0382043715953465
+    ],
+    "metallic": 0,
+    "smoothness": 0.18000000000000005,
+    "emission": null,
+    "emissionStrength": 0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "ShipRedLight": {
+    "color": [
+      1.0,
+      0.1,
+      0.05
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.5,
+    "emission": [
+      1.0,
+      0.08,
+      0.03
+    ],
+    "emissionStrength": 4.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "ShipLamp": {
+    "color": [
+      1.0,
+      0.95,
+      0.85
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.5,
+    "emission": [
+      1.0,
+      0.93,
+      0.8
+    ],
+    "emissionStrength": 5.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CabinMarking": {
+    "color": [
+      0.4910208498478356,
+      0.29177064981753587,
+      0.07227185068231748
+    ],
+    "metallic": 0,
+    "smoothness": 0.09999999999999998,
+    "emission": null,
+    "emissionStrength": 0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CabinHatch": {
+    "color": [
+      0.10224173308810132,
+      0.14702726649759498,
+      0.13843161503245183
+    ],
+    "metallic": 0,
+    "smoothness": 0.27,
+    "emission": null,
+    "emissionStrength": 0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CabinRubber": {
+    "color": [
+      0.016807375752887384,
+      0.02217388479338738,
+      0.021219010376003555
+    ],
+    "metallic": 0,
+    "smoothness": 0.09999999999999998,
+    "emission": null,
+    "emissionStrength": 0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CabinDiffuser": {
+    "color": [
+      0.7156935005064807,
+      0.7083757798916868,
+      0.5271151257058131
+    ],
+    "metallic": 0,
+    "smoothness": 0.26,
+    "emission": [
+      0.7156935005064807,
+      0.7083757798916868,
+      0.5271151257058131
+    ],
+    "emissionStrength": 1.12,
+    "alpha": 1.0,
+    "texture": null
+  }
+}

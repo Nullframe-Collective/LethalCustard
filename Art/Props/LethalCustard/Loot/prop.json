@@ -1,0 +1,6 @@
+{
+  "Id": "lethalcustard.loot",
+  "Name": "Lethal Custard Loot",
+  "Prefab": "LethalLoot",
+  "Bundle": "bundle"
+}

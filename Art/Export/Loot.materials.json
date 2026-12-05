@@ -1,0 +1,262 @@
+{
+  "LootPlastic": {
+    "color": [
+      1,
+      1,
+      1
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.55,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": "LootPlastic.png"
+  },
+  "LootRedPaint": {
+    "color": [
+      0.72,
+      0.06,
+      0.05
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.65,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "LootLead": {
+    "color": [
+      0.42,
+      0.42,
+      0.44
+    ],
+    "metallic": 0.8,
+    "smoothness": 0.44999999999999996,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "LootRubber": {
+    "color": [
+      0.03,
+      0.03,
+      0.03
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.15000000000000002,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "LootBatteryLabel": {
+    "color": [
+      1,
+      1,
+      1
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.5,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": "LootBatteryLabel.png"
+  },
+  "LootChrome": {
+    "color": [
+      1,
+      1,
+      1
+    ],
+    "metallic": 0.9,
+    "smoothness": 0.78,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": "LootChrome.png"
+  },
+  "LootBread": {
+    "color": [
+      0.78,
+      0.52,
+      0.24
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.09999999999999998,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "LootCrust": {
+    "color": [
+      0.45,
+      0.25,
+      0.09
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.09999999999999998,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "LootWhitePlastic": {
+    "color": [
+      0.9,
+      0.9,
+      0.88
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.6,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "LootToasterBadge": {
+    "color": [
+      1,
+      1,
+      1
+    ],
+    "metallic": 0.3,
+    "smoothness": 0.7,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": "LootToasterBadge.png"
+  },
+  "LootSteel": {
+    "color": [
+      1,
+      1,
+      1
+    ],
+    "metallic": 0.7,
+    "smoothness": 0.5,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": "LootSteel.png"
+  },
+  "LootWood": {
+    "color": [
+      1,
+      1,
+      1
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.44999999999999996,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": "LootWood.png"
+  },
+  "LootGrille": {
+    "color": [
+      1,
+      1,
+      1
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.19999999999999996,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": "LootGrille.png"
+  },
+  "LootDial": {
+    "color": [
+      1,
+      1,
+      1
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.7,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": "LootDial.png"
+  },
+  "LootSmokedGlass": {
+    "color": [
+      0.05,
+      0.05,
+      0.06
+    ],
+    "metallic": 0.1,
+    "smoothness": 0.92,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "LootTapeLabel": {
+    "color": [
+      1,
+      1,
+      1
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.30000000000000004,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": "LootTapeLabel.png"
+  },
+  "LootBrass": {
+    "color": [
+      1,
+      1,
+      1
+    ],
+    "metallic": 0.8,
+    "smoothness": 0.62,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": "LootBrass.png"
+  },
+  "LootBellTop": {
+    "color": [
+      1,
+      1,
+      1
+    ],
+    "metallic": 0.4,
+    "smoothness": 0.7,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": "LootBellTop.png"
+  },
+  "LootPlaque": {
+    "color": [
+      1,
+      1,
+      1
+    ],
+    "metallic": 0.7,
+    "smoothness": 0.7,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": "LootPlaque.png"
+  },
+  "LootGold": {
+    "color": [
+      1,
+      1,
+      1
+    ],
+    "metallic": 0.95,
+    "smoothness": 0.8,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": "LootGold.png"
+  }
+}

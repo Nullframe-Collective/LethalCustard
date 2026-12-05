@@ -1,0 +1,6 @@
+{
+  "Id": "lethalcustard.inverseteleporter",
+  "Name": "Lethal Custard InverseTeleporter",
+  "Prefab": "LethalInverseTeleporter",
+  "Bundle": "bundle"
+}

@@ -1,0 +1,325 @@
+{
+  "CreatureHoundSkin": {
+    "color": [
+      0.72,
+      0.68,
+      0.64
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.25,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CreatureBone": {
+    "color": [
+      0.92,
+      0.88,
+      0.76
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.5,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CreatureGum": {
+    "color": [
+      0.35,
+      0.03,
+      0.04
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.6,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CreatureVoid": {
+    "color": [
+      0.03,
+      0.025,
+      0.035
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.15000000000000002,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CreatureShellDark": {
+    "color": [
+      0.12,
+      0.03,
+      0.02
+    ],
+    "metallic": 0.2,
+    "smoothness": 0.4,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CreatureMask": {
+    "color": [
+      0.86,
+      0.85,
+      0.8
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.65,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CreatureCyanGlow": {
+    "color": [
+      0.1,
+      0.8,
+      1.0
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.4,
+    "emission": [
+      0.2,
+      0.9,
+      1.0
+    ],
+    "emissionStrength": 6.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CreatureClay": {
+    "color": [
+      0.85,
+      0.42,
+      0.14
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.09999999999999998,
+    "emission": [
+      0.35,
+      0.12,
+      0.02
+    ],
+    "emissionStrength": 0.4,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CreatureClayDark": {
+    "color": [
+      0.4,
+      0.17,
+      0.05
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.050000000000000044,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CreatureInk": {
+    "color": [
+      0.02,
+      0.02,
+      0.02
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.6,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CreatureGoldGlow": {
+    "color": [
+      1.0,
+      0.8,
+      0.2
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.4,
+    "emission": [
+      1.0,
+      0.75,
+      0.15
+    ],
+    "emissionStrength": 5.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CreatureFeather": {
+    "color": [
+      0.06,
+      0.06,
+      0.08
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.4,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CreatureYellow": {
+    "color": [
+      0.95,
+      0.75,
+      0.1
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.5,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CreatureSack": {
+    "color": [
+      0.45,
+      0.32,
+      0.18
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.050000000000000044,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CreatureShell": {
+    "color": [
+      0.6,
+      0.08,
+      0.05
+    ],
+    "metallic": 0.3,
+    "smoothness": 0.65,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CreatureRedGlow": {
+    "color": [
+      1.0,
+      0.1,
+      0.05
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.4,
+    "emission": [
+      1.0,
+      0.08,
+      0.04
+    ],
+    "emissionStrength": 8.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CreaturePale": {
+    "color": [
+      0.95,
+      0.93,
+      0.86
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.7,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CreatureGreenGlow": {
+    "color": [
+      0.2,
+      1.0,
+      0.3
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.4,
+    "emission": [
+      0.3,
+      1.0,
+      0.35
+    ],
+    "emissionStrength": 5.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CreatureViolet": {
+    "color": [
+      0.45,
+      0.12,
+      0.6
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.55,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CreatureTrim": {
+    "color": [
+      0.95,
+      0.8,
+      0.2
+    ],
+    "metallic": 0.6,
+    "smoothness": 0.7,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CreatureMagentaGlow": {
+    "color": [
+      1.0,
+      0.2,
+      0.9
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.4,
+    "emission": [
+      1.0,
+      0.2,
+      0.85
+    ],
+    "emissionStrength": 6.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CreatureSteel": {
+    "color": [
+      0.45,
+      0.46,
+      0.5
+    ],
+    "metallic": 0.85,
+    "smoothness": 0.7,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "CreatureNavy": {
+    "color": [
+      0.12,
+      0.22,
+      0.55
+    ],
+    "metallic": 0.5,
+    "smoothness": 0.6,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  }
+}

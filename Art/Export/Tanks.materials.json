@@ -1,0 +1,93 @@
+{
+  "LootPlastic": {
+    "color": [
+      1,
+      1,
+      1
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.55,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": "LootPlastic.png"
+  },
+  "GearTankPaint": {
+    "color": [
+      1,
+      1,
+      1
+    ],
+    "metallic": 0.35,
+    "smoothness": 0.65,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": "GearTankPaint.png"
+  },
+  "LootRubber": {
+    "color": [
+      0.03,
+      0.03,
+      0.03
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.15000000000000002,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "LootChrome": {
+    "color": [
+      1,
+      1,
+      1
+    ],
+    "metallic": 0.9,
+    "smoothness": 0.78,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": "LootChrome.png"
+  },
+  "GearTankLabel": {
+    "color": [
+      1,
+      1,
+      1
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.5,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": "GearTankLabel.png"
+  },
+  "GearAccent": {
+    "color": [
+      0.95,
+      0.3,
+      0.05
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.6,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "GearWebbing": {
+    "color": [
+      0.08,
+      0.09,
+      0.11
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.050000000000000044,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  }
+}

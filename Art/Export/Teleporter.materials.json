@@ -1,0 +1,75 @@
+{
+  "PortDark": {
+    "color": [
+      0.06,
+      0.065,
+      0.07
+    ],
+    "metallic": 0.4,
+    "smoothness": 0.55,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "PortSteel": {
+    "color": [
+      0.42,
+      0.43,
+      0.45
+    ],
+    "metallic": 0.8,
+    "smoothness": 0.7,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "PortBlue": {
+    "color": [
+      0.1,
+      0.45,
+      1.0
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.5,
+    "emission": [
+      0.15,
+      0.55,
+      1.0
+    ],
+    "emissionStrength": 1.6,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "PortBlack": {
+    "color": [
+      0.015,
+      0.015,
+      0.02
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.4,
+    "emission": null,
+    "emissionStrength": 0.0,
+    "alpha": 1.0,
+    "texture": null
+  },
+  "PortGlass": {
+    "color": [
+      0.3,
+      0.7,
+      1.0
+    ],
+    "metallic": 0.0,
+    "smoothness": 0.9,
+    "emission": [
+      0.25,
+      0.7,
+      1.0
+    ],
+    "emissionStrength": 1.6,
+    "alpha": 0.6,
+    "texture": null
+  }
+}
