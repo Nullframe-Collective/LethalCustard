@@ -67,6 +67,10 @@ internal sealed class LethalView
     private float _spectatorYaw;
     private float _spectatorPitch = 18f;
     private float _spectatorDistance = 3.4f;
+    private Vector3 _spectatorPivot;
+    private float _spectatorReach = -1f;
+    private int _spectatorTarget = -1;
+    private readonly RaycastHit[] _spectatorHits = new RaycastHit[16];
     private float _nextOcclusion;
     private object _microphone;
     private PropertyInfo _transmitting;
@@ -1509,10 +1513,17 @@ internal sealed class LethalView
         var movement = controller ? controller.JJCOFCDEKPA : null;
         float water = State.Water;
         float depth = water - avatar.transform.position.y;
-        bool deep = alive && movement != null && (Weather)State.Weather == Weather.Flooded && water > -9000f && depth > 1.3f && !OnDeck(avatar);
+        bool flooded = alive && movement != null && (Weather)State.Weather == Weather.Flooded && water > -9000f;
+        bool deep = flooded && depth > 1.3f && !OnDeck(avatar);
+        bool climb = flooded && depth > 0f && Input.GetKey(KeyCode.Space) && !TerminalOpen;
         if (!deep)
         {
             StopSwimming();
+            if (climb)
+            {
+                Board(avatar);
+            }
+
             return;
         }
 
@@ -1527,7 +1538,7 @@ internal sealed class LethalView
         movement.maxFallSpeedNow = 1.3f;
         controller.EBEKIBCCEDB = 0f;
         _fallGuardUntil = Time.time + 1f;
-        if (!Input.GetKey(KeyCode.Space) || TerminalOpen)
+        if (!climb)
         {
             return;
         }
@@ -1535,24 +1546,36 @@ internal sealed class LethalView
         Vector3 velocity = movement.velocity;
         velocity.y = depth > 1.5f ? 2.6f : Mathf.Max(velocity.y, 0f);
         movement.velocity = velocity;
-        if (_ship.Dropship && _ship.Root)
-        {
-            Vector3 root = _ship.Root.position;
-            Vector3 local = ShipPlan.Local(avatar.transform.position, root, State.HeliYaw);
-            float below = root.y + ShipPlan.Floor - avatar.transform.position.y;
-            if (Mathf.Abs(local.x) < 5.4f && local.z is > -7f and < 8.6f && below is > 0f and < 2.4f)
-            {
-                var spot = new Vector3(Mathf.Clamp(local.x, -4.3f, 4.3f), ShipPlan.Floor + 0.05f, Mathf.Clamp(local.z, -5.9f, 5.9f));
-                if (ShipPlan.InHull(spot))
-                {
-                    spot = ShipPlan.OutOfHull(spot);
-                    spot.y = ShipPlan.Floor + 0.05f;
-                }
+        Board(avatar);
+    }
 
-                _fallGuardUntil = Time.time + 2f;
-                Teleport(avatar, ShipPlan.World(spot, root, State.HeliYaw), null);
-            }
+    // Climbing out of flood water onto the floating ship. The reach covers the whole deck and its ramps and ladders
+    // (the side ladders stick out to 6.2 m, past the old 5.4 m limit), and it also works from shallow water, where
+    // the player is not swimming but the raised ramp is too high to step onto.
+    private void Board(PlayerNetworkController avatar)
+    {
+        if (!_ship.Dropship || !_ship.Root || OnDeck(avatar))
+        {
+            return;
         }
+
+        Vector3 root = _ship.Root.position;
+        Vector3 local = ShipPlan.Local(avatar.transform.position, root, State.HeliYaw);
+        float below = root.y + ShipPlan.Floor - avatar.transform.position.y;
+        if (Mathf.Abs(local.x) > 6.9f || local.z is < -7f or > 8.6f || below is < 0.7f or > 2.6f)
+        {
+            return;
+        }
+
+        var spot = new Vector3(Mathf.Clamp(local.x, -4.3f, 4.3f), ShipPlan.Floor + 0.05f, Mathf.Clamp(local.z, -5.9f, 5.9f));
+        if (ShipPlan.InHull(spot))
+        {
+            spot = ShipPlan.OutOfHull(spot);
+            spot.y = ShipPlan.Floor + 0.05f;
+        }
+
+        _fallGuardUntil = Time.time + 2f;
+        Teleport(avatar, ShipPlan.World(spot, root, State.HeliYaw), null);
     }
 
     private void StopSwimming()
@@ -1631,6 +1654,7 @@ internal sealed class LethalView
 
         if (!active)
         {
+            _spectatorReach = -1f;
             return;
         }
 
@@ -1650,16 +1674,58 @@ internal sealed class LethalView
         _spectatorYaw += Input.GetAxis("Mouse X") * 3f;
         _spectatorPitch = Mathf.Clamp(_spectatorPitch - Input.GetAxis("Mouse Y") * 3f, -80f, 85f);
         _spectatorDistance = Mathf.Clamp(_spectatorDistance - Input.GetAxis("Mouse ScrollWheel") * 4f, 1.2f, 9f);
+        // Only the followed point and the boom length are smoothed; rotation follows the mouse directly. Smoothing
+        // the whole camera position made the orbit lag behind the mouse and catch up in jerks, and the collision
+        // cast hit the watched player's own hitboxes, creatures and loot, so the boom length jumped every frame.
         Vector3 head = target.transform.position + Vector3.up * 1.6f;
+        float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+        bool snap = _spectatorTarget != _watching || _spectatorReach < 0f || (head - _spectatorPivot).sqrMagnitude > 25f;
+        _spectatorTarget = _watching;
+        _spectatorPivot = snap ? head : Vector3.Lerp(_spectatorPivot, head, 1f - Mathf.Exp(-dt * 18f));
         Quaternion look = Quaternion.Euler(_spectatorPitch, _spectatorYaw, 0f);
-        Vector3 goal = head - look * Vector3.forward * _spectatorDistance;
-        if (Physics.SphereCast(head, 0.2f, goal - head, out RaycastHit hit, _spectatorDistance, -1, QueryTriggerInteraction.Ignore))
+        Vector3 back = look * Vector3.back;
+        float reach = SpectatorReach(_spectatorPivot, back, _spectatorDistance);
+        _spectatorReach = snap || reach < _spectatorReach ? reach : Mathf.Lerp(_spectatorReach, reach, 1f - Mathf.Exp(-dt * 5f));
+        _spectatorPosition = _spectatorPivot + back * _spectatorReach;
+        _spectator.transform.SetPositionAndRotation(_spectatorPosition, look);
+    }
+
+    private float SpectatorReach(Vector3 pivot, Vector3 back, float distance)
+    {
+        int count = Physics.SphereCastNonAlloc(pivot, 0.2f, back, _spectatorHits, distance, -1, QueryTriggerInteraction.Ignore);
+        float reach = distance;
+        for (int i = 0; i < count; i++)
         {
-            goal = head + (goal - head).normalized * Mathf.Max(0.3f, hit.distance - 0.1f);
+            RaycastHit hit = _spectatorHits[i];
+            Collider collider = hit.collider;
+            if (!collider || hit.distance <= 0f || hit.distance >= reach || !BlocksSpectator(collider))
+            {
+                continue;
+            }
+
+            reach = hit.distance;
         }
 
-        _spectatorPosition = _spectatorPosition == Vector3.zero ? goal : Vector3.Lerp(_spectatorPosition, goal, 1f - Mathf.Exp(-Time.deltaTime * 14f));
-        _spectator.transform.SetPositionAndRotation(_spectatorPosition, look);
+        return Mathf.Max(0.3f, reach - 0.1f);
+    }
+
+    private static bool BlocksSpectator(Collider collider)
+    {
+        if (collider.attachedRigidbody || collider.TryCast<CharacterController>())
+        {
+            return false;
+        }
+
+        Transform node = collider.transform;
+        for (int depth = 0; node && depth < 10; depth++, node = node.parent)
+        {
+            if (node.GetComponent(Il2CppType.Of<PlayerNetworkController>()))
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     internal Camera ViewCamera()

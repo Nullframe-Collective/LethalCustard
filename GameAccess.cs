@@ -47,10 +47,24 @@ internal static class GameAccess
 
     internal static CharacterController Controller(FPScontroller controller) => controller ? controller.GDNFJHHELFD : null;
 
-    internal static IEnumerable<PlayerNetworkController> Players() =>
-        Object.FindObjectsOfType(Il2CppType.Of<PlayerNetworkController>())
-            .Select(found => found.TryCast<PlayerNetworkController>())
-            .Where(found => found && found.gameObject.activeInHierarchy);
+    private static PlayerNetworkController[] _players = Array.Empty<PlayerNetworkController>();
+    private static int _playersFrame = -1;
+
+    // Avatar lookups run for every player in host loops, the HUD (OnGUI fires several times a frame) and audio;
+    // each used to search the whole scene. The list is gathered once per frame and reused.
+    internal static IEnumerable<PlayerNetworkController> Players()
+    {
+        if (_playersFrame != Time.frameCount)
+        {
+            _playersFrame = Time.frameCount;
+            _players = Object.FindObjectsOfType(Il2CppType.Of<PlayerNetworkController>())
+                .Select(found => found.TryCast<PlayerNetworkController>())
+                .Where(found => found && found.gameObject.activeInHierarchy)
+                .ToArray();
+        }
+
+        return _players.Where(found => found);
+    }
 
     internal static PlayerNetworkController Avatar(int clientId) =>
         Players().FirstOrDefault(player => player.OwnerId == clientId && Health(Damage(player)) > 0f);

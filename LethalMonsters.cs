@@ -38,6 +38,8 @@ internal sealed class LethalMonsters
         internal float SeenAt;
         internal float SightCheck;
         internal float StrayAt = -1f;
+        internal float StuckAt = -1f;
+        internal Vector3 StuckFrom;
         internal Vector3 LastSeen;
         internal float BaseSpeed;
         internal bool Aboard;
@@ -81,6 +83,7 @@ internal sealed class LethalMonsters
     private const float SpawnFar = 110f;
     private const float StrayRange = 170f;
     private const float StrayTime = 120f;
+    private const float StuckTime = 6f;
     private Weather _weather;
     private float _minute = DayClock.StartMinute;
     private float _nextSpawn;
@@ -231,6 +234,7 @@ internal sealed class LethalMonsters
 
         foreach (Brain brain in _brains)
         {
+            Unstick(brain, now);
             float health = brain.Bot.MKIONEGFBAH;
             brain.Hurt = health < brain.Health - 0.5f;
             brain.Health = health;
@@ -1227,6 +1231,71 @@ internal sealed class LethalMonsters
         return brain.Agent;
     }
 
+    // Nearest spot around a point where a creature can stand: level floor, clear of walls, with headroom.
+    private Vector3? Free(Vector3 around)
+    {
+        for (int attempt = 0; attempt < 10; attempt++)
+        {
+            Vector3 candidate = LethalMap.NearPoint(around, 3f + attempt, _random);
+            if (candidate != around && !NearShip(candidate) && LethalMap.Standable(candidate))
+            {
+                return candidate;
+            }
+        }
+
+        return _haunts.Where(point => (point - around).sqrMagnitude > 4f)
+            .OrderBy(point => (point - around).sqrMagnitude)
+            .Take(24)
+            .Where(point => !NearShip(point) && LethalMap.Clear(point) && LethalMap.Standable(point))
+            .Cast<Vector3?>()
+            .FirstOrDefault();
+    }
+
+    private bool NearShip(Vector3 point)
+    {
+        if (_ship == null)
+        {
+            return false;
+        }
+
+        Vector3 local = ShipLocal(point);
+        return Mathf.Abs(local.x) < 7.5f && local.z is > -8f and < 9.5f;
+    }
+
+        // A creature that wants to walk but has not moved for several seconds is wedged in level geometry (it spawned
+    // in a stair or a prop moved onto it). It is moved to the nearest free spot instead of standing there forever.
+    private void Unstick(Brain brain, float now)
+    {
+        if (!brain.Object || brain.Aboard || brain.Latch >= 0 || brain.Carrying >= 0)
+        {
+            brain.StuckAt = -1f;
+            return;
+        }
+
+        UnityEngine.AI.NavMeshAgent agent = Agent(brain);
+        Vector3 position = brain.Object.transform.position;
+        bool walking = agent && agent.enabled && agent.isOnNavMesh && !agent.isStopped && agent.hasPath && agent.remainingDistance > 1.5f;
+        if (!walking || brain.StuckAt < 0f || (position - brain.StuckFrom).sqrMagnitude > 0.16f)
+        {
+            brain.StuckFrom = position;
+            brain.StuckAt = walking ? now : -1f;
+            return;
+        }
+
+        if (now - brain.StuckAt < StuckTime)
+        {
+            return;
+        }
+
+        brain.StuckAt = -1f;
+        if (Free(position) is { } free)
+        {
+            Move(brain, free);
+            brain.Lure.transform.position = free;
+            MelonLoader.MelonLogger.Msg($"Lethal Custard: freed a stuck {brain.Kind} at {position}.");
+        }
+    }
+
     private static void Move(Brain brain, Vector3 point)
     {
         UnityEngine.AI.NavMeshAgent agent = Agent(brain);
@@ -1361,16 +1430,29 @@ internal sealed class LethalMonsters
     private void Spawn(IReadOnlyList<Vector3> players, bool nearCrew = true)
     {
         Vector3 point = Vector3.zero;
-        for (int attempt = 0; attempt < 24; attempt++)
+        Vector3? fallback = null;
+        for (int attempt = 0; attempt < 40; attempt++)
         {
-            Vector3? near = nearCrew && attempt < 12 ? NearCrew(players) : null;
-            point = near ?? (_haunts.Count > 0 && attempt < 20
+            Vector3? near = nearCrew && attempt < 16 ? NearCrew(players) : null;
+            point = near ?? (_haunts.Count > 0 && attempt < 32
                 ? _haunts[_random.Next(_haunts.Count)]
                 : LethalMap.FarPoint(_safe, 35f, _random));
-            if (players.All(player => Vector3.Distance(player, point) > 26f) && Vector3.Distance(point, _safe) > 30f)
+            if (!players.All(player => Vector3.Distance(player, point) > 26f) || Vector3.Distance(point, _safe) <= 30f)
             {
+                continue;
+            }
+
+            fallback ??= point;
+            if (LethalMap.Clear(point) && LethalMap.Standable(point))
+            {
+                fallback = null;
                 break;
             }
+        }
+
+        if (fallback is { } distant)
+        {
+            point = Free(distant) ?? distant;
         }
 
         DayStage stage = _weather == Weather.Eclipsed ? DayStage.Night : DayClock.Stage(_minute);

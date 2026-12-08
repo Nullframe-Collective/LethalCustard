@@ -380,6 +380,34 @@ internal sealed class LethalMap
         return true;
     }
 
+    // Stairs and ramps carry a sloped navmesh that runs through the steps: a creature placed there ends up inside
+    // the stair geometry. A spawn spot needs level floor all around it and headroom above it.
+    internal static bool Standable(Vector3 point, float radius = 0.5f, float headroom = 2.2f)
+    {
+        if (Physics.Raycast(point + Vector3.up * 0.25f, Vector3.up, headroom, -1, QueryTriggerInteraction.Ignore))
+        {
+            return false;
+        }
+
+        if (!Physics.Raycast(point + Vector3.up * 1.2f, Vector3.down, out RaycastHit center, 2.5f, -1, QueryTriggerInteraction.Ignore)
+            || center.normal.y < 0.85f || Mathf.Abs(center.point.y - point.y) > 0.35f)
+        {
+            return false;
+        }
+
+        foreach (Vector3 offset in new[] { Vector3.forward, Vector3.back, Vector3.left, Vector3.right })
+        {
+            Vector3 probe = point + offset * radius;
+            if (!Physics.Raycast(probe + Vector3.up * 1.2f, Vector3.down, out RaycastHit hit, 2.5f, -1, QueryTriggerInteraction.Ignore)
+                || hit.collider.attachedRigidbody || Mathf.Abs(hit.point.y - center.point.y) > 0.2f)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     internal static bool Snap(Vector3 point, float range, out Vector3 snapped)
     {
         if (NavMesh.SamplePosition(point, out NavMeshHit hit, range, NavMesh.AllAreas))
